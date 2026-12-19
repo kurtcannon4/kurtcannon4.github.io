@@ -1,0 +1,8 @@
+/* StimTiles: the icon's four puzzle colours, blue leading. */
+/* Shared by this app's landing, privacy and support pages. */
+:root{--bg:#F2F6FC; --surface:#fff; --ink:#1B2436; --muted:#5A6579;
+      --accent:#2E6FDB; --edge:#D5DFEE}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0E1524; --surface:#172238; --ink:#EEF3FB; --muted:#A3B0C6;
+        --accent:#6EA2F5; --on-accent:#0E1524; --edge:#2A3A57}
+}

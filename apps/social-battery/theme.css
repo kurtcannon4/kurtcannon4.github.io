@@ -1,0 +1,8 @@
+/* Social Battery: the icon's green battery and its dark outline. */
+/* Shared by this app's landing, privacy and support pages. */
+:root{--bg:#EDF7F0; --surface:#fff; --ink:#18291E; --muted:#54705E;
+      --accent:#2E9E55; --edge:#C7E5D1}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0D1A12; --surface:#16291D; --ink:#EAF6EE; --muted:#9FC0AA;
+        --accent:#5BD184; --on-accent:#0D1A12; --edge:#29493A}
+}

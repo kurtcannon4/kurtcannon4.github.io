@@ -1,0 +1,8 @@
+/* OnLoan: a warm orange sunset, a cream boomerang. */
+/* Shared by this app's landing, privacy and support pages. */
+:root{--bg:#FFF4E8; --surface:#fff; --ink:#3A2112; --muted:#7A5A45;
+      --accent:#D85F1E; --lock:#F6B04A; --edge:#F5D9BD}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#21140C; --surface:#33200F; --ink:#FBEDE0; --muted:#D3B39A;
+        --accent:#F5934F; --edge:#5A3A22}
+}
