@@ -1,0 +1,38 @@
+/* HushDraw's own Neon Mystery palette, so the site and the app read as one thing. */
+:root{
+  --bg:#0B0F23; --surface:#141A3A; --ink:#F5F7FF; --muted:#9AA3C7;
+  --accent:#00D4FF; --hot:#FF00B8; --edge:#8A00FF; --tile:#1A2145;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; color:var(--ink);
+  background:var(--bg);
+  background-image:radial-gradient(120% 80% at 50% 0%, #2A0B45 0%, #0B0F23 62%);
+  background-attachment:fixed;
+  font:400 17px/1.65 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.wrap{max-width:720px; margin:0 auto; padding:48px 20px 96px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif; line-height:1.15; margin:0 0 .4em}
+h1{font-size:clamp(34px,7vw,52px); font-weight:800}
+h2{font-size:clamp(22px,4vw,28px); font-weight:700; margin-top:2em; color:var(--accent)}
+p{margin:0 0 1.1em}
+a{color:var(--accent)}
+.lede{font-size:clamp(18px,2.6vw,21px); color:var(--muted)}
+.card{background:var(--surface); border:1px solid var(--edge); border-radius:20px; padding:24px 26px; margin:0 0 20px}
+.meta{color:var(--muted); font-size:15px}
+ul{padding-left:1.2em} li{margin:.35em 0}
+header.top{display:flex; align-items:center; gap:14px; margin-bottom:34px}
+header.top img{width:58px; height:58px; border-radius:14px; display:block}
+header.top b{font-family:"Baloo 2",sans-serif; font-size:26px; font-weight:800}
+.games{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); padding:0; list-style:none}
+.games li{background:var(--tile); border:1px solid var(--edge); border-radius:16px; padding:18px 20px; margin:0}
+.games b{display:block; font-family:"Baloo 2",sans-serif; font-size:19px; margin-bottom:4px}
+.games span{color:var(--muted); font-size:15px}
+.soon{color:var(--hot); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase}
+footer{margin-top:72px; padding-top:22px; border-top:1px solid var(--edge); color:var(--muted); font-size:15px}
+footer a{margin-right:16px}
+.cta{display:inline-block; margin:6px 0 0; padding:15px 30px; border-radius:999px; background:linear-gradient(90deg,var(--edge),var(--hot)); color:#fff; font-weight:700; text-decoration:none}
+.cta:hover{filter:brightness(1.1)}
+.shots{display:flex; gap:14px; overflow-x:auto; padding:22px 0 6px; scroll-snap-type:x mandatory}
+.shots img{width:220px; border-radius:16px; border:1px solid var(--edge); flex:0 0 auto; scroll-snap-align:center}

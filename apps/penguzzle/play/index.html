@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<!--
+  The address on every Penguzzle share card (`Links.share` in the app, `SHARE_LINK` in the
+  web build). It exists so that one link can be the right link for everybody in a group chat.
+
+    iPhone / iPad  ->  the App Store listing
+    everything else ->  the site (its "Play in your browser" button is hidden for now)
+
+  Why a page and not two links: a share card is one line of text, and the person pasting it
+  has no idea what their friends are holding. An App Store URL is a dead end on Android and
+  on a laptop; a web-game URL on an iPhone is a browser tab instead of an install.
+
+  Why it lives here rather than in the app: cards already sitting in people's chats cannot be
+  edited. This file can. If the destinations ever change, change them here and every link
+  ever shared starts working the new way.
+
+  The markup below is not decoration — it is what anyone sees whose browser does not run the
+  script, so it has to stand on its own.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-itunes-app" content="app-id=6827756535">
+<meta name="description" content="Penguzzle — a daily balance puzzle. Get it on the App Store.">
+<!-- Nothing here is worth indexing; the landing page is the page to find. -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared.css?v=4508a782ab">
+<link rel="icon" href="../icon.png">
+<title>Penguzzle</title>
+<style>
+  .hero{text-align:center; padding:30px 0}
+  .hero img.icon{width:96px; height:96px; border-radius:22px; margin-bottom:16px}
+  .cta{display:inline-block; margin:10px 6px 0; padding:15px 30px; border-radius:999px;
+       background:var(--sea); color:#fff; text-decoration:none; font-weight:700;
+       font-family:"Baloo 2",sans-serif; font-size:18px}
+  .cta.ghost{background:transparent; color:var(--sea); border:2px solid var(--edge)}
+</style>
+<script>
+  // Run before the page paints, so an iPhone never sees this page flash up on its way to
+  // the App Store.
+  (function () {
+    var ua = navigator.userAgent || "";
+    // iPadOS reports itself as a Mac, and the touch count is the only thing that gives it
+    // away. A real Mac is left alone on purpose: it goes to the site like any other
+    // computer, even though recent ones can run iPhone apps.
+    var iPad = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+    var iOS = /iPhone|iPod|iPad/.test(ua) || iPad;
+    // `replace`, not `href`: this page should not sit in the back history, where Back from
+    // the App Store would bounce the visitor straight back out again.
+    location.replace(iOS ? "https://apps.apple.com/app/id6827756535" : "../");
+  })();
+</script>
+</head>
+<body><div class="wrap">
+
+<div class="hero">
+  <img class="icon" src="../icon.png" alt="Penguzzle">
+  <h1>Penguzzle</h1>
+  <p class="lede">A daily balance puzzle. Every row is an ice floe resting on a rock, and
+  where a penguin sits matters as much as which penguin it is.</p>
+  <a class="cta" href="https://apps.apple.com/app/id6827756535">Get it on the App Store</a>
+</div>
+
+<footer><a href="../">About Penguzzle</a><a href="../privacy.html">Privacy</a><a href="../support.html">Support</a><br><br>Kurtesy Games &middot; Made by Kurt Cannon</footer>
+</div></body></html>

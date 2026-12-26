@@ -1,0 +1,59 @@
+/* Kurtesy Games studio home page.
+   Brand colours (2026-12-15): charcoal and cream swap between light and dark mode; terracotta is
+   the star's colour and the accent. Type matches the logo and the app pages: Baloo 2 + Nunito. */
+:root{
+  --bg:#F6F0E6; --surface:#FFFDF9; --ink:#262626; --muted:#6B6259; --edge:#E6DDCF;
+  --accent:#D0674B; --shadow:0 10px 30px rgba(38,38,38,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#16161A; --surface:#202026; --ink:#F6F0E6; --muted:#A9A299; --edge:#2E2E36;
+         --accent:#E07A5E; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink);
+  font:400 17px/1.6 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:960px; margin:0 auto; padding:56px 22px 80px}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif; line-height:1.1; margin:0}
+
+/* Light/dark artwork: show the one that suits the current mode. */
+.on-dark{display:none}
+@media (prefers-color-scheme: dark){ .on-light{display:none} .on-dark{display:block} }
+
+.hero{text-align:center; padding:10px 0 34px}
+.hero .mark{width:96px; height:96px; margin:0 auto 18px; border-radius:22px; box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(40px,8vw,64px); font-weight:800; letter-spacing:-.01em}
+.hero h1 .star{color:var(--accent)}
+.hero p{font-size:clamp(18px,2.6vw,21px); color:var(--muted); max-width:34em; margin:10px auto 0}
+
+.section-head{display:flex; align-items:center; justify-content:space-between; margin:46px 0 16px}
+.section-head img{height:58px; width:auto}
+
+.grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.app{display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--edge);
+  border-radius:24px; padding:22px 22px 0; text-decoration:none; color:var(--ink); overflow:hidden;
+  box-shadow:var(--shadow); border-top:6px solid var(--c); transition:transform .15s ease}
+.app:hover{transform:translateY(-3px)}
+/* "Coming soon": a corner sash for an app that's submitted but not out yet. Remove the class
+   and the <span class="sash"> on release day. */
+.app.soon{position:relative}
+.app .sash{position:absolute; top:22px; right:-44px; width:170px; transform:rotate(38deg);
+  background:var(--c); color:#fff; text-align:center; font-weight:800; font-size:12px;
+  letter-spacing:.08em; text-transform:uppercase; padding:5px 0; box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.app.soon .top{padding-right:46px}
+.app .top{display:flex; gap:16px; align-items:center}
+.app .top img{width:72px; height:72px; border-radius:17px; flex:0 0 auto}
+.app h3{font-size:24px; font-weight:800}
+.app p{margin:4px 0 0; color:var(--muted); font-size:16px; line-height:1.45}
+.app .go{margin:14px 0 0; font-weight:800; color:var(--c); font-size:15px}
+.app .peek{display:flex; gap:10px; margin-top:auto; padding-top:16px; height:166px; overflow:hidden}
+.app .peek img{width:31%; height:auto; align-self:flex-start; border-radius:12px 12px 0 0;
+  border:1px solid var(--edge); border-bottom:0}
+
+.about{margin-top:56px; text-align:center; color:var(--muted)}
+.about p{max-width:36em; margin:0 auto}
+footer{margin-top:44px; padding-top:22px; border-top:1px solid var(--edge); color:var(--muted);
+  font-size:15px; display:flex; flex-wrap:wrap; gap:8px 18px; justify-content:space-between; align-items:center}
+footer .brands{display:flex; align-items:center; gap:10px}
+footer .brands img{width:28px; height:28px; border-radius:7px}

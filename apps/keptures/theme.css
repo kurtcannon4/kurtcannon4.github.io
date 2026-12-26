@@ -1,0 +1,8 @@
+/* Keptures: a teal-to-blue sky, a green creature, an orange lock. */
+/* Shared by this app's landing, privacy and support pages. */
+:root{--bg:#EAF6F5; --surface:#fff; --ink:#173036; --muted:#4F6B70;
+      --accent:#1F8A93; --lock:#EE7A2B; --edge:#BFE0DE}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0B1C22; --surface:#13303A; --ink:#E7F4F3; --muted:#9DBDC0;
+        --accent:#5FCFC6; --edge:#235361}
+}

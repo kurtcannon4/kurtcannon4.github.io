@@ -1,0 +1,8 @@
+/* DayBoard: periwinkle-to-indigo board, an orange tab. */
+/* Shared by this app's landing, privacy and support pages. */
+:root{--bg:#EEF0FC; --surface:#fff; --ink:#1E2150; --muted:#585E8C;
+      --accent:#4A52C9; --lock:#F28C28; --edge:#CFD3F4}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10122B; --surface:#1B1F45; --ink:#E9EAFB; --muted:#A3A7D6;
+        --accent:#8E95F2; --edge:#2E3370}
+}
